@@ -9,11 +9,12 @@ import type {
   RuntimeCheckItem,
 } from '../../../shared/hardware-probe'
 
-import { execFile } from 'node:child_process'
-import { statfs } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
+
+import { execFile } from 'node:child_process'
+import { statfs } from 'node:fs/promises'
 import { promisify } from 'node:util'
 
 import { defineInvokeHandler } from '@moeru/eventa'
@@ -246,8 +247,8 @@ async function detectRuntimes(nvidiaVersion?: string): Promise<RuntimeCheckItem[
     ? await detectPythonPackages(pythonInfo.command, pythonInfo.baseArgs)
     : {}
 
-  const ffmpegVersion = ffmpegOutput?.split(/\r?\n/)[0]?.match(/ffmpeg version\s+([^\s]+)/i)?.[1]
-  const uvVersion = uvOutput?.match(/uv\s+([^\s]+)/i)?.[1]
+  const ffmpegVersion = ffmpegOutput?.split(/\r?\n/)[0]?.match(/ffmpeg version\s+(\S+)/i)?.[1]
+  const uvVersion = uvOutput?.match(/uv\s+(\S+)/i)?.[1]
 
   return [
     {
