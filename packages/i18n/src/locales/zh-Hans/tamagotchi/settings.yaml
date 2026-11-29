@@ -86,6 +86,63 @@ pages:
           use-window-mouse:
             title: useElectronWindowMouse
             description: 测试 Electron 窗口鼠标位置
+    hardware:
+      title: 硬件检测与AI算力评估
+      description: 检测本机CPU、内存、GPU显存、CUDA/WebGPU支持、本地AI运行时环境与实时资源占用。
+      actions:
+        refresh: 重新检测
+        copy-report: 复制JSON报告
+        copied: 已复制硬件诊断JSON到剪贴板。
+        copy-failed: 复制硬件诊断报告失败。
+      pill:
+        toggle-label: 在桌宠主界面显示实时硬件悬浮胶囊
+        toggle-description: 在桌面宠物窗口左上角展示实时CPU和内存占用，点击可直达本页面。
+        tooltip-loading: 正在采样系统资源...
+        open-settings: 点击打开硬件诊断详情
+      common:
+        available: 可用
+        unavailable: 不可用
+        not-installed: 未安装
+      sections:
+        realtime:
+          title: 实时硬件占用监测
+          cpu-usage: CPU 占用率
+          memory-usage: 物理内存占用
+          process-rss: 桌宠自身内存 (RSS)
+          uptime: 系统运行时长
+        recommendation:
+          ram: 物理内存
+          vram: 最高显存
+          tiers:
+            high:
+              title: 算力评估：高配档（支持本地语音与视觉全链路）
+              summary: 可本地运行MediaPipe低频表情分析、SenseVoice情感语音识别以及轻量化CosyVoice/sherpa-onnx推理。
+            medium:
+              title: 算力评估：中配档（建议本地感知+云端混合）
+              summary: 适合本地运行MediaPipe表情线索与VAD检测，搭配云端或轻量化本地SenseVoice识别。
+            low:
+              title: 算力评估：低配档（建议云端优先模式）
+              summary: 建议本地仅开启低频MediaPipe表情线索，将语音识别、对话与配音推理交由云端服务处理。
+          notes:
+            cuda_ready: CUDA加速可用
+            vram_high: 显存 >= 6 GiB
+            vram_limited: 显存较小 (< 4 GiB)
+            ram_low: 内存 < 12 GiB
+            python_missing: 未检测到Python
+            gpu_missing: 未检测到独立显卡
+        system:
+          title: 系统与磁盘信息
+          os: 操作系统
+          cpu: 处理器
+          cores: 核
+          disk: 磁盘
+          free: 可用
+          total: 总容量
+        gpu:
+          title: 显卡、CUDA 与 WebGPU
+          none: 未探测到显卡设备信息。
+        runtimes:
+          title: 本地AI运行时与依赖包
 devtools:
   title: 开发者选项
   pages:

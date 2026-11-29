@@ -33,6 +33,7 @@ import type { McpDispatchOutcome } from '@proj-airi/stage-ui/tools/mcp'
 import type { TraceFeedMessage } from '@proj-airi/trace-kit'
 import type { Rectangle } from 'electron'
 
+import type { HardwareRealtimeMetrics, HardwareStaticSnapshot } from '../hardware-probe'
 import type { UpdateChannel } from '../update-channels'
 
 import { defineEventa, defineInvokeEventa } from '@moeru/eventa'
@@ -903,6 +904,9 @@ export const electronAuthLogout = defineInvokeEventa<void>('eventa:invoke:electr
 
 export const i18nSetLocale = defineInvokeEventa<void, Locale>('eventa:invoke:electron:i18n:set-locale')
 export const i18nGetLocale = defineInvokeEventa<string | undefined>('eventa:invoke:electron:i18n:get-locale')
+
+export const electronHardwareGetStaticSnapshot = defineInvokeEventa<HardwareStaticSnapshot>('eventa:invoke:electron:hardware:static-snapshot')
+export const electronHardwareGetRealtimeMetrics = defineInvokeEventa<HardwareRealtimeMetrics>('eventa:invoke:electron:hardware:realtime-metrics')
 
 export { electron } from '@proj-airi/electron-eventa'
 export * from '@proj-airi/electron-eventa/electron-updater'

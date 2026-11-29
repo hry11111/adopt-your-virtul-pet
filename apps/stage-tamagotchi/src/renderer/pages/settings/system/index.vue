@@ -31,6 +31,12 @@ const settings = computed(() => [
     to: '/settings/system/window-shortcuts',
   },
   {
+    title: t('tamagotchi.settings.pages.system.hardware.title'),
+    description: t('tamagotchi.settings.pages.system.hardware.description'),
+    icon: 'i-solar:cpu-bolt-bold-duotone',
+    to: '/settings/system/hardware',
+  },
+  {
     title: t('settings.pages.system.developer.title'),
     description: t('settings.pages.system.developer.description'),
     icon: 'i-solar:code-bold-duotone',

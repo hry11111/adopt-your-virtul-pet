@@ -37,6 +37,7 @@ import FullscreenOverlay from '../components/fullscreen/fullscreen-overlay.vue'
 import AuthStatusIsland from '../components/stage-islands/auth-status-island.vue'
 import ControlsIslandRoot from '../components/stage-islands/controls-island/controls-island-root.vue'
 import ControlsIsland from '../components/stage-islands/controls-island/index.vue'
+import HardwareStatusIsland from '../components/stage-islands/hardware-status-island/index.vue'
 import ResourceStatusIsland from '../components/stage-islands/resource-status-island/index.vue'
 import WindowResizeBorder from '../components/window-resize-border.vue'
 
@@ -733,6 +734,7 @@ const cursorPosition = computed(() => ({
         <!-- These islands have no single root element for v-show, so a wrapper hides them while settings show. -->
         <div v-show="!fullscreenActive">
           <ResourceStatusIsland />
+          <HardwareStatusIsland />
         </div>
         <WidgetStage
           ref="widgetStageRef"

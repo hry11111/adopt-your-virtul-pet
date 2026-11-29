@@ -86,6 +86,63 @@ pages:
           use-window-mouse:
             title: useWindowMouse Tool
             description: Test the Electron window cursor position
+    hardware:
+      title: Hardware & AI Runtime
+      description: Inspect CPU, RAM, GPU, CUDA/WebGPU, local AI runtimes, and live usage metrics.
+      actions:
+        refresh: Refresh
+        copy-report: Copy JSON Report
+        copied: Diagnostic JSON copied to clipboard.
+        copy-failed: Failed to copy diagnostic JSON.
+      pill:
+        toggle-label: Show live hardware pill on stage
+        toggle-description: Display compact CPU and memory usage in the corner of the desktop pet window.
+        tooltip-loading: Sampling system metrics...
+        open-settings: Click to open hardware diagnostics
+      common:
+        available: Available
+        unavailable: Unavailable
+        not-installed: Not installed
+      sections:
+        realtime:
+          title: Live Resource Usage
+          cpu-usage: CPU Usage
+          memory-usage: Memory Usage
+          process-rss: App Memory (RSS)
+          uptime: System Uptime
+        recommendation:
+          ram: RAM
+          vram: Max VRAM
+          tiers:
+            high:
+              title: 'Recommended Tier: High (Local Voice + Vision Ready)'
+              summary: Capable of running local MediaPipe face landmarks, SenseVoice emotion ASR, and lightweight local TTS/sherpa-onnx smoothly.
+            medium:
+              title: 'Recommended Tier: Medium (Hybrid Local + Cloud)'
+              summary: Suitable for local MediaPipe face landmarks and VAD, paired with cloud or lightweight local SenseVoice speech recognition.
+            low:
+              title: 'Recommended Tier: Low (Cloud-First Mode)'
+              summary: Recommended to run low-FPS face landmarks locally and offload ASR, LLM, and TTS inference to cloud providers.
+          notes:
+            cuda_ready: CUDA GPU Ready
+            vram_high: VRAM >= 6 GiB
+            vram_limited: Limited VRAM (< 4 GiB)
+            ram_low: RAM < 12 GiB
+            python_missing: Python Not Detected
+            gpu_missing: No Dedicated GPU
+        system:
+          title: System & Storage
+          os: Operating System
+          cpu: Processor
+          cores: cores
+          disk: Disk
+          free: free
+          total: Total
+        gpu:
+          title: GPU, CUDA & WebGPU
+          none: No GPU adapter reported by system probe.
+        runtimes:
+          title: Local AI Runtimes & Packages
 devtools:
   title: Developer
   pages:
