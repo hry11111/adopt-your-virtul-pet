@@ -1,0 +1,12 @@
+[submodule "services/third_party/SenseVoice"]
+	path = services/third_party/SenseVoice
+	url = https://github.com/QwenAudio/SenseVoice.git
+[submodule "services/third_party/sherpa-onnx"]
+	path = services/third_party/sherpa-onnx
+	url = https://github.com/k2-fsa/sherpa-onnx.git
+[submodule "services/third_party/silero-vad"]
+	path = services/third_party/silero-vad
+	url = https://github.com/snakers4/silero-vad.git
+[submodule "services/third_party/CosyVoice"]
+	path = services/third_party/CosyVoice
+	url = https://github.com/QwenAudio/CosyVoice.git
