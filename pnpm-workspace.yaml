@@ -41,6 +41,7 @@ packages:
   - plugins/**
   - integrations/**
   - services/**
+  - '!services/third_party/**'
   - examples/**
   - engines/**
   - evals/**
