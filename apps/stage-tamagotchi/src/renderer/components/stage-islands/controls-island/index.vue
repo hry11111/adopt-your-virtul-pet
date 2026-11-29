@@ -25,6 +25,10 @@ import {
   electronMainWindowRefreshUnread,
   electronStartDraggingWindow,
   electronWindowSetAlwaysOnTop,
+  widgetsAdd,
+  widgetsFetch,
+  widgetsOpenWindow,
+  widgetsPrepareWindow,
 } from '../../../../shared/eventa'
 import { isControlsIslandConcealed } from './controls-island-visibility'
 import { useControlsIslandPlacement } from './use-controls-island-placement'
@@ -73,6 +77,28 @@ const registerTooltipSurface = inject(backdropSurfaceHostKey, undefined)?.regist
 const menuOpen = ref(false)
 const openMenuWindow = useElectronEventaInvoke(electronControlsMenuOpen)
 const centerMainWindow = useElectronEventaInvoke(electronCenterMainWindow)
+const prepareTeaWindow = useElectronEventaInvoke(widgetsPrepareWindow)
+const addTeaWidget = useElectronEventaInvoke(widgetsAdd)
+const fetchTeaWidget = useElectronEventaInvoke(widgetsFetch)
+const showTeaWindow = useElectronEventaInvoke(widgetsOpenWindow)
+
+async function openMountainTeahouse() {
+  const id = await prepareTeaWindow({ id: 'mountain-teahouse' })
+  if (!id)
+    throw new Error('Could not prepare the tea house window.')
+  const snapshot = await fetchTeaWidget({ id })
+  if (!snapshot) {
+    await addTeaWidget({
+      id,
+      componentName: 'mountain-teahouse',
+      componentProps: {},
+      size: 'l',
+      windowSize: { width: 1280, height: 820, minWidth: 360, minHeight: 640 },
+      ttlMs: 0,
+    })
+  }
+  await showTeaWindow({ id })
+}
 const { signingIn, signIn } = useControlsIslandSignIn()
 
 // Unread Notifications are in the menu. The dot on the more button tells the user to open it.
@@ -104,6 +130,9 @@ async function openAppMenu() {
   }
 
   switch (action) {
+    case 'open-mountain-teahouse':
+      openMountainTeahouse().catch(error => console.error(errorMessageFrom(error) ?? 'Could not open tea house.'))
+      break
     case 'sign-in':
       signIn()
       break

@@ -299,6 +299,9 @@ useBackdropSurface(() => characterSurfaceAnchor.value?.closest<HTMLElement>('[ro
     <MenuSwitchItem v-model="characterVoice" data-testid="controls-island-character-voice">
       {{ t('tamagotchi.stage.controls-island.character-voice') }}
     </MenuSwitchItem>
+    <MenuItem data-testid="controls-island-mountain-teahouse" @select="emit('action', 'open-mountain-teahouse')">
+      {{ t('tamagotchi.stage.controls-island.mountain-teahouse') }}
+    </MenuItem>
     <MenuItem data-testid="controls-island-hearing-controls" @select="emit('action', 'open-hearing')">
       {{ t('tamagotchi.stage.controls-island.microphone-settings') }}
     </MenuItem>

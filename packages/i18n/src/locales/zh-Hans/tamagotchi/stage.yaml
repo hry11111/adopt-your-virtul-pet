@@ -23,6 +23,7 @@ docs:
 'fullscreen-surface':
   resize: 拖动调整面板宽度
 'controls-island':
+  'mountain-teahouse': 山间一盏
   'fade-on-hover':
     enable: 悬停时隐藏
     disable: 总是显示
