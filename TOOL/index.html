@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="WorkBuddy 独立工具箱：小工具、时间管理、随手记和放松一下。"
+    />
+    <title>WorkBuddy · 随身工具箱</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="vendor/toolbox-deps.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="audio.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">跳到工具</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#calculator"
+          ><span class="cat-mark" aria-hidden="true">w.</span
+          ><span>WorkBuddy<small>随身工具箱</small></span></a
+        >
+        <div class="nav-caption">我的工作台</div>
+        <nav aria-label="工具分类" id="categories">
+          <button
+            data-category="utilities"
+            class="category active"
+            aria-current="page"
+          >
+            <span class="nav-symbol" aria-hidden="true">＋</span>小工具<span
+              class="count"
+              >5</span
+            >
+          </button>
+          <button data-category="time" class="category">
+            <span class="nav-symbol" aria-hidden="true">◷</span>时间管理<span
+              class="count"
+              >4</span
+            >
+          </button>
+          <button data-category="notes" class="category">
+            <span class="nav-symbol" aria-hidden="true">▤</span>随手记<span
+              class="count"
+              >3</span
+            >
+          </button>
+          <button data-category="relax" class="category">
+            <span class="nav-symbol" aria-hidden="true">♫</span>放松一下<span
+              class="count"
+              >4</span
+            >
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="mini-cat" aria-hidden="true">
+            <span></span><span></span>
+          </div>
+          <p>留一点时间<br />给自己充充电。</p>
+          <small>无需登录 · 本机保存</small>
+        </div>
+      </aside>
+      <main id="workspace" tabindex="-1">
+        <header class="topbar">
+          <span>WORKBUDDY / TOOLBOX</span>
+          <div>
+            <button id="theme-toggle" class="quiet">切换深色</button
+            ><button id="export-data" class="quiet">导出数据</button
+            ><label class="button quiet file-button"
+              >导入数据<input
+                id="import-data"
+                type="file"
+                accept="application/json,.json"
+            /></label>
+          </div>
+        </header>
+        <section class="welcome">
+          <div>
+            <div class="eyebrow" id="category-en">EVERYDAY ESSENTIALS</div>
+            <h1 id="category-title">让日常，简单一点。</h1>
+            <p id="category-description">
+              计算、换算、挑个颜色。常用的小工具，都在这里。
+            </p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="orbit"></div>
+            <div class="robot-face"><i></i><i></i><b>ω</b></div>
+            <span class="spark one">✦</span><span class="spark two">＋</span>
+          </div>
+        </section>
+        <nav id="tool-tabs" class="tool-tabs" aria-label="选择工具"></nav>
+        <div id="storage-warning" class="warning" role="status" hidden></div>
+        <div id="tab-warning" class="warning" role="status" hidden>
+          另一个窗口正在使用此工具箱。为避免重复提醒，本窗口暂停计时和数据编辑，请关闭后使用原窗口。
+        </div>
+        <div id="tool-content">
+          <section
+            class="tool-panel"
+            id="calculator"
+            aria-labelledby="calculator-title"
+          >
+            <div class="panel-heading">
+              <div>
+                <h2 id="calculator-title">计算器</h2>
+                <p>复杂的小算式，一次算清。</p>
+              </div>
+              <span class="badge">支持键盘输入</span>
+            </div>
+            <div class="columns">
+              <div class="calculator">
+                <form id="calc-form">
+                  <label class="sr-only" for="calc-input">算式</label
+                  ><input
+                    id="calc-input"
+                    class="calc-input"
+                    placeholder="0"
+                    autocomplete="off"
+                    maxlength="300"
+                  /><output
+                    id="calc-result"
+                    class="calc-result"
+                    aria-live="polite"
+                    >0</output
+                  >
+                  <div id="calc-keys" class="calc-keys"></div>
+                </form>
+                <p class="hint">% 表示除以 100。支持括号、正负号和四则运算。</p>
+              </div>
+              <div class="side-note">
+                <h3>最近计算</h3>
+                <div id="calc-history" class="history">
+                  <p class="empty">还没有计算记录。输入一个算式试试。</p>
+                </div>
+                <button id="calc-clear-history" class="quiet">清空记录</button>
+              </div>
+            </div>
+          </section>
+          <section class="tool-panel" id="converter" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>单位换算</h2>
+                <p>从厘米到英寸，从摄氏到华氏。</p>
+              </div>
+            </div>
+            <form id="convert-form" class="form-stack">
+              <label>换算类型<select id="unit-category"></select></label>
+              <div class="columns equal">
+                <label
+                  >数值<input
+                    id="unit-value"
+                    type="number"
+                    value="1"
+                    step="any"
+                    required /></label
+                ><label>从<select id="unit-from"></select></label
+                ><label>到<select id="unit-to"></select></label>
+              </div>
+              <div class="actions">
+                <button class="primary">换算</button
+                ><button type="button" id="unit-swap">交换单位</button>
+              </div>
+              <output id="unit-result" class="result-box" aria-live="polite"
+                >选择单位后点击换算</output
+              >
+            </form>
+          </section>
+          <section class="tool-panel" id="color" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>取色器</h2>
+                <p>选择喜欢的颜色，复制到你的创作中。</p>
+              </div>
+            </div>
+            <div class="columns">
+              <div>
+                <label
+                  >选择颜色<input
+                    type="color"
+                    id="color-picker"
+                    value="#6485ee" /></label
+                ><label
+                  >HEX 颜色<input
+                    id="color-hex"
+                    value="#6485EE"
+                    maxlength="7"
+                    spellcheck="false" /></label
+                ><button id="screen-pick">从屏幕取色</button>
+                <p class="hint" id="eyedropper-hint">
+                  屏幕取色需要支持 EyeDropper 的浏览器。
+                </p>
+              </div>
+              <div>
+                <div class="color-swatch" id="color-swatch"></div>
+                <div id="color-values" class="color-values"></div>
+              </div>
+            </div>
+          </section>
+          <section class="tool-panel" id="qrcode" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>二维码生成</h2>
+                <p>把文字或链接装进一个二维码。</p>
+              </div>
+              <span class="badge">离线生成</span>
+            </div>
+            <div class="columns">
+              <form id="qr-form" class="form-stack">
+                <label
+                  >文字或链接<textarea
+                    id="qr-text"
+                    rows="5"
+                    maxlength="1600"
+                    placeholder="输入需要分享的内容"
+                    required
+                  ></textarea>
+                </label>
+                <p class="hint">
+                  最多 1600 个 UTF-8 字节，中文通常每字占 3 个字节。
+                </p>
+                <div class="actions">
+                  <button class="primary">生成二维码</button
+                  ><button type="button" id="qr-save" disabled>下载 SVG</button>
+                </div>
+                <p id="qr-error" class="error" role="status"></p>
+              </form>
+              <div id="qr-preview" class="qr-preview">
+                <span>二维码会显示在这里</span>
+              </div>
+            </div>
+          </section>
+          <section class="tool-panel" id="draw" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>随机抽签</h2>
+                <p>选择困难的时候，交给一点随机性。</p>
+              </div>
+            </div>
+            <div class="columns">
+              <form id="draw-form" class="form-stack">
+                <label
+                  >候选选项，每行一个<textarea
+                    id="draw-options"
+                    rows="7"
+                    maxlength="20000"
+                    placeholder="面条&#10;饺子&#10;米饭"
+                    required
+                  ></textarea>
+                </label>
+                <div class="actions">
+                  <label
+                    >抽取数量<input
+                      id="draw-count"
+                      type="number"
+                      min="1"
+                      max="50"
+                      value="1"
+                      required /></label
+                  ><label class="check"
+                    ><input
+                      id="draw-unique"
+                      type="checkbox"
+                      checked
+                    />不重复抽取</label
+                  >
+                </div>
+                <button class="primary">帮我选</button>
+              </form>
+              <div id="draw-result" class="draw-result" aria-live="polite">
+                今天会选中什么呢？
+              </div>
+            </div>
+          </section>
+          <section class="tool-panel" id="pomodoro" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>番茄钟</h2>
+                <p>一次只做一件事。</p>
+              </div>
+              <span id="focus-phase" class="badge">专注时间</span>
+            </div>
+            <div class="timer-face">
+              <output id="focus-display">25:00</output>
+              <p id="focus-status">准备好就开始吧</p>
+              <div class="actions centered">
+                <button id="focus-start" class="primary">开始专注</button
+                ><button id="focus-reset">重置</button
+                ><button id="focus-mode">切换休息</button>
+              </div>
+            </div>
+            <div class="columns equal settings-row">
+              <label
+                >专注 / 分钟<input
+                  id="focus-minutes"
+                  type="number"
+                  min="1"
+                  max="180"
+                  value="25" /></label
+              ><label
+                >休息 / 分钟<input
+                  id="break-minutes"
+                  type="number"
+                  min="1"
+                  max="60"
+                  value="5"
+              /></label>
+              <div class="stat">
+                <strong id="focus-count">0</strong><span>已完成专注</span>
+              </div>
+            </div>
+            <p class="hint timer-hint">
+              请保持页面打开。电脑休眠时无法准点提醒，恢复后会补发。后台播放提示音取决于浏览器设置。
+            </p>
+          </section>
+          <section class="tool-panel" id="countdown" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>倒计时</h2>
+                <p>给手头的小事设一个终点。</p>
+              </div>
+            </div>
+            <div class="timer-face">
+              <output id="countdown-display">05:00</output>
+              <div class="actions centered">
+                <button id="countdown-start" class="primary">开始倒计时</button
+                ><button id="countdown-reset">重置</button>
+              </div>
+            </div>
+            <div class="columns equal settings-row">
+              <label
+                >分钟<input
+                  id="countdown-minutes"
+                  type="number"
+                  min="0"
+                  max="1440"
+                  value="5" /></label
+              ><label
+                >秒<input
+                  id="countdown-seconds"
+                  type="number"
+                  min="0"
+                  max="59"
+                  value="0" /></label
+              ><label
+                >提醒内容<input
+                  id="countdown-label"
+                  maxlength="80"
+                  placeholder="时间到了"
+              /></label>
+            </div>
+            <p class="hint timer-hint">
+              请保持页面打开。休眠和浏览器后台限制可能延迟提醒。
+            </p>
+          </section>
+          <section class="tool-panel" id="alarm" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>闹钟</h2>
+                <p>为下一件重要的小事留个提醒。</p>
+              </div>
+              <button id="notification-enable">开启系统通知</button>
+            </div>
+            <form id="alarm-form" class="alarm-form">
+              <label
+                >本地时间<input id="alarm-time" type="time" required /></label
+              ><label
+                >提醒内容<input
+                  id="alarm-label"
+                  maxlength="80"
+                  placeholder="起来活动一下" /></label
+              ><label class="check"
+                ><input type="checkbox" id="alarm-daily" />每天重复</label
+              ><button class="primary">添加闹钟</button>
+            </form>
+            <p id="notification-status" class="hint"></p>
+            <div id="alarm-list" class="list"></div>
+            <p class="hint">
+              过了今天的时间会设到明天。关闭页面或电脑休眠时，无法准点提醒。
+            </p>
+          </section>
+          <section class="tool-panel" id="water" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>喝水提醒</h2>
+                <p>忙碌之间，也照顾一下自己。</p>
+              </div>
+            </div>
+            <div class="timer-face water-face">
+              <output id="water-count">0</output>
+              <p>今天记录的杯数</p>
+              <button id="water-drink" class="primary">我喝了一杯</button
+              ><button id="water-undo" class="quiet">撤销一杯</button>
+            </div>
+            <div class="actions centered">
+              <label
+                >提醒间隔 / 分钟<input
+                  id="water-minutes"
+                  type="number"
+                  min="1"
+                  max="240"
+                  value="45" /></label
+              ><button id="water-start">开启提醒</button>
+            </div>
+            <p id="water-status" class="hint centered">提醒未开启</p>
+            <p class="hint">
+              杯数仅供记录，不代表饮水建议。请保持页面打开以接收提醒。
+            </p>
+          </section>
+          <section class="tool-panel" id="sticky" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>便签</h2>
+                <p>先记下来，腾出一点脑内空间。</p>
+              </div>
+              <span id="note-save-status" class="badge">本机自动保存</span>
+            </div>
+            <label class="sr-only" for="sticky-text">便签内容</label
+            ><textarea
+              id="sticky-text"
+              class="sticky-paper"
+              maxlength="50000"
+              placeholder="想记住的事情，写在这里……"
+            ></textarea>
+            <div class="actions">
+              <button id="sticky-download">导出 TXT</button
+              ><span id="sticky-count" class="hint">0 字</span>
+            </div>
+          </section>
+          <section class="tool-panel" id="todo" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>待办清单</h2>
+                <p>把大计划，拆成下一步。</p>
+              </div>
+              <span id="todo-count" class="badge">0 项待完成</span>
+            </div>
+            <form id="todo-form" class="inline-form">
+              <label class="sr-only" for="todo-input">新待办</label
+              ><input
+                id="todo-input"
+                maxlength="200"
+                placeholder="接下来想完成什么？"
+                required
+              /><button class="primary">添加</button>
+            </form>
+            <div class="actions filters" id="todo-filters">
+              <button data-filter="all" aria-pressed="true">全部</button
+              ><button data-filter="active" aria-pressed="false">未完成</button
+              ><button data-filter="done" aria-pressed="false">已完成</button>
+            </div>
+            <div id="todo-list" class="list"></div>
+          </section>
+          <section class="tool-panel" id="ideas" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>灵感记录</h2>
+                <p>留住那些一闪而过的想法。</p>
+              </div>
+            </div>
+            <form id="idea-form" class="form-stack">
+              <label
+                >标题<input
+                  id="idea-title"
+                  maxlength="100"
+                  placeholder="给这个想法起个名字"
+                  required /></label
+              ><label
+                >内容<textarea
+                  id="idea-body"
+                  maxlength="10000"
+                  rows="4"
+                  placeholder="可以是一个点子、一句话，或者还没想清楚的问题。"
+                  required
+                ></textarea></label
+              ><button class="primary">保存灵感</button>
+            </form>
+            <div id="idea-list" class="idea-list"></div>
+          </section>
+          <section class="tool-panel" id="rain" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>雨声</h2>
+                <p>让窗外的雨，陪你待一会儿。</p>
+              </div>
+              <span class="badge">本地合成</span>
+            </div>
+            <div class="sound-art rain-art" aria-hidden="true">
+              <span>╱ ╱ ╱ ╱ ╱</span><span>╱ ╱ ╱ ╱ ╱</span><span>╱ ╱ ╱ ╱ ╱</span>
+            </div>
+            <div class="actions centered">
+              <button id="rain-play" class="primary">播放雨声</button
+              ><label class="volume"
+                >音量<input
+                  id="rain-volume"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="35"
+              /></label>
+            </div>
+            <p class="hint centered">
+              合成雨声，可与白噪声或本地音乐一起播放。
+            </p>
+          </section>
+          <section class="tool-panel" id="noise" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>白噪声</h2>
+                <p>用均匀的背景声，留住自己的节奏。</p>
+              </div>
+            </div>
+            <div class="noise-art sound-art" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i><i></i>
+            </div>
+            <div class="actions centered">
+              <label
+                >声音类型<select id="noise-type">
+                  <option value="white">白噪声 · 明亮</option>
+                  <option value="pink">粉噪声 · 柔和</option>
+                  <option value="brown">棕噪声 · 低沉</option>
+                </select></label
+              ><button id="noise-play" class="primary">播放噪声</button
+              ><label class="volume"
+                >音量<input
+                  id="noise-volume"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="25"
+              /></label>
+            </div>
+          </section>
+          <section class="tool-panel" id="breathing" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>呼吸练习</h2>
+                <p>跟随圆圈，慢慢呼吸。</p>
+              </div>
+              <span class="badge">4 秒吸气 · 6 秒呼气</span>
+            </div>
+            <div class="breath-stage">
+              <div class="breath-circle" id="breath-circle">
+                <span id="breath-phase">准备好了吗</span
+                ><strong id="breath-second">—</strong>
+              </div>
+            </div>
+            <div class="actions centered">
+              <button id="breath-start" class="primary">开始练习</button
+              ><span id="breath-count" class="hint">已完成 0 轮</span>
+            </div>
+            <p class="hint centered">
+              自然呼吸，无需屏息。如果不适，请停止练习。
+            </p>
+          </section>
+          <section class="tool-panel" id="music" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2>音乐播放</h2>
+                <p>选几首喜欢的歌，陪自己度过这一刻。</p>
+              </div>
+              <label class="button primary file-button"
+                >添加音乐<input
+                  id="music-files"
+                  type="file"
+                  accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac"
+                  multiple
+              /></label>
+            </div>
+            <div class="music-player">
+              <div class="record" id="record-art" aria-hidden="true">
+                <i></i>
+              </div>
+              <div>
+                <h3 id="music-title">还没有添加音乐</h3>
+                <p class="hint">文件在本机播放，不会上传。刷新后请重新选择。</p>
+                <audio id="music-audio" controls preload="metadata"></audio>
+                <div class="actions">
+                  <button id="music-prev">上一首</button
+                  ><button id="music-next">下一首</button
+                  ><label class="check"
+                    ><input id="music-loop" type="checkbox" />单曲循环</label
+                  >
+                </div>
+              </div>
+            </div>
+            <div id="music-list" class="list"></div>
+          </section>
+        </div>
+        <footer>
+          <span>小工具，大一点的从容。</span
+          ><span id="footer-state">16 项工具 · 随时取用</span>
+        </footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="alerts" class="alerts" aria-live="polite"></div>
+    <dialog id="confirm-dialog">
+      <form method="dialog">
+        <h2 id="confirm-title">确认操作</h2>
+        <p id="confirm-message"></p>
+        <div class="actions">
+          <button value="cancel" autofocus>取消</button
+          ><button value="confirm" id="confirm-ok">确认</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript><p>请启用 JavaScript 后使用工具箱。</p></noscript>
+  </body>
+</html>
