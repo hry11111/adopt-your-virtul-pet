@@ -1,0 +1,6 @@
+Source: https://github.com/hry11111/adopt-your-virtul-pet
+Revision: 9a029ce8bf8c1ba6038c01101f09b5759753bb90
+Path: TOOL
+License: MIT; dependency notices in vendor.
+Runtime files copied without changes. Desktop integration lives in main/windows/buddy-toolbox.ts.
+

@@ -1,5 +1,15 @@
 # Adopt Your Virtual Pet (WorkBuddy液晶脸机械猫桌宠)
 
+## 已提交课程验收的完整猫猫版本
+
+最新交付位于 **[workbuddy/](workbuddy/README.md)**，包含液晶脸猫猫、五种人格、65% 默认尺寸、站立走动、摄像头/麦克风入口、16 款工具及《山间一盏》茶铺玩法。
+
+- [功能、技术与运行说明](workbuddy/README.md)
+- [三分钟路演 PPT](workbuddy/submission/WorkBuddy-3min-roadshow-with-game.pptx)
+- [课程提交 PR #21](https://cnb.cool/cnb-courses/seu/ai-engineering-hackathon-template/-/pulls/21)：四项必需检查均通过，等待教师评审。
+
+此目录是完整、独立的课程交付工程。Docker 构建请在仓库根目录执行 `docker build -t workbuddy-cat ./workbuddy`；源码开发先进入 `workbuddy`，再按其 README 安装依赖。根目录原有工程及 TOOL 保留。摄像头与语音的完整现场验收状态见交付说明。
+
 本项目基于`moeru-ai/airi`（MIT）主工程底座构建，整合多模态感知、中文语音情感线索、2D分层液晶脸渲染与确定性行为状态机，打造有性格、会察言观色的Windows桌面宠物（并保留硬件扩展接口）。
 
 ## 仓库整合架构

@@ -1,0 +1,22 @@
+FROM node:26.12.1-bookworm AS web
+WORKDIR /src
+ENV ELECTRON_SKIP_BINARY_DOWNLOAD=1
+RUN npm install --global pnpm@11.24.0
+COPY . .
+RUN pnpm install --frozen-lockfile --ignore-scripts
+RUN pnpm run build:packages
+RUN pnpm -F @proj-airi/model-driver-mediapipe run postinstall
+RUN pnpm -F @proj-airi/stage-web build
+
+FROM python:3.12-slim-bookworm AS runtime
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libsndfile1 curl ca-certificates bzip2 && rm -rf /var/lib/apt/lists/*
+COPY buddy-service/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+RUN mkdir /models && curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2 | tar -xj -C /models
+RUN curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-vits-zh-ll.tar.bz2 | tar -xj -C /models
+COPY buddy-service/service.py ./service.py
+COPY --from=web /src/apps/stage-web/dist ./web
+ENV PORT=8686
+EXPOSE 8686
+CMD ["python", "service.py", "--models", "/models", "--web", "/app/web", "--host", "0.0.0.0"]

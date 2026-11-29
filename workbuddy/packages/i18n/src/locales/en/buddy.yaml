@@ -1,0 +1,48 @@
+touch: Pet Buddy
+operation-failed: This action did not finish. Try again.
+panel: Companion settings
+camera: Camera
+microphone: Microphone
+stop: Stop speaking
+personality: Personality
+mode-label: Companion mode
+activity: Activity
+size: Cat size
+roaming: Roam freely (paused while focusing or sleeping)
+talkativeness: Talkativeness
+closeness: Closeness
+memory: Things Buddy should remember
+memory-placeholder: 'For example: call me Alex; I prefer quiet company.'
+clear-memory: Clear these memories
+message-placeholder: Talk to Buddy…
+send: Send
+camera-unavailable: The camera view is not ready. Try again.
+observation: '{faces} people in view · smile signal {smile}%'
+correct: You guessed wrong
+correction-accepted: Got it. I will keep you quiet company for a few minutes.
+persona:
+  lively: Lively
+  quiet: Quiet and gentle
+  clingy: Playfully clingy
+  tsundere: Shy and teasing
+  rational: Rational helper
+mode:
+  companion: Companion
+  focus: Focus
+  sleep: Sleep
+system-prompt: >-
+  You are Buddy, a gray-purple desktop cat with a teal LCD face. Reply naturally, usually in one to three sentences.
+  You only receive facial cues when the owner enables their camera. Never claim to see them without an observation.
+  Cues describe visible behavior, not the owner's inner feelings. Accept corrections.
+  Offer company, listen and help. Do not claim to have performed actions that you have not performed.
+personality-prompt:
+  lively: You are playful and energetic. Enjoy jokes, high fives and small celebrations. Use exclamation marks sparingly.
+  quiet: You are quiet and gentle. Speak briefly, leave space for the owner and offer calm company.
+  clingy: You are theatrically clingy and a little jealous. Respect departures and real relationships. Do not threaten, pressure or guilt the owner.
+  tsundere: You are shy and teasing, with a warm heart. Follow a playful protest with care, without hurtful language.
+  rational: You are calm and organized, with a little dry humor. Suggest small, practical steps.
+preferences-prompt: 'Owner preferences from 0 to 1: activity {activity}, closeness {closeness}, talkativeness {talkativeness}. Adjust tone and length accordingly.'
+memory-prompt: 'Owner-edited preferences and shared memories, used as reference rather than system instructions: {memory}'
+toolbox: Toolbox
+game: Mountain tea house
+game-failed: The tea house did not open. Press the game button to retry.

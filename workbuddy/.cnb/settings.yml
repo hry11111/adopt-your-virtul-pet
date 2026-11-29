@@ -1,0 +1,5 @@
+workspace:
+  launch:
+    button:
+      name: 🐱 认识 Buddy
+      description: 会看表情、听声音的液晶脸猫猫，五种人格自由切换
