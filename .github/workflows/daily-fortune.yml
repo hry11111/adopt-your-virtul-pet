@@ -1,0 +1,28 @@
+name: Daily fortune widget
+
+on:
+  push:
+    paths:
+      - widgets/daily-fortune/**
+      - apps/stage-tamagotchi/src/renderer/widgets/daily-fortune/**
+      - .github/workflows/daily-fortune.yml
+  pull_request:
+    paths:
+      - widgets/daily-fortune/**
+      - apps/stage-tamagotchi/src/renderer/widgets/daily-fortune/**
+      - .github/workflows/daily-fortune.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test widgets/daily-fortune/tests/*.test.mjs
+      - run: node widgets/daily-fortune/bundle.mjs
+      - run: git diff --exit-code -- apps/stage-tamagotchi/src/renderer/widgets/daily-fortune/game.html

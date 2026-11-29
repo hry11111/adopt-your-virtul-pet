@@ -23,6 +23,7 @@ docs:
 'fullscreen-surface':
   resize: Drag to resize the panel
 'controls-island':
+  daily-fortune: Daily fortune
   'fade-on-hover':
     enable: Auto hide
     disable: Always show

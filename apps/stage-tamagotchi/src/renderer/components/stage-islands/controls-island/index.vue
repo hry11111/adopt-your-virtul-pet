@@ -25,6 +25,10 @@ import {
   electronMainWindowRefreshUnread,
   electronStartDraggingWindow,
   electronWindowSetAlwaysOnTop,
+  widgetsAdd,
+  widgetsFetch,
+  widgetsOpenWindow,
+  widgetsPrepareWindow,
 } from '../../../../shared/eventa'
 import { isControlsIslandConcealed } from './controls-island-visibility'
 import { useControlsIslandPlacement } from './use-controls-island-placement'
@@ -73,6 +77,28 @@ const registerTooltipSurface = inject(backdropSurfaceHostKey, undefined)?.regist
 const menuOpen = ref(false)
 const openMenuWindow = useElectronEventaInvoke(electronControlsMenuOpen)
 const centerMainWindow = useElectronEventaInvoke(electronCenterMainWindow)
+const prepareFortuneWindow = useElectronEventaInvoke(widgetsPrepareWindow)
+const addFortuneWidget = useElectronEventaInvoke(widgetsAdd)
+const fetchFortuneWidget = useElectronEventaInvoke(widgetsFetch)
+const showFortuneWindow = useElectronEventaInvoke(widgetsOpenWindow)
+
+async function openDailyFortune() {
+  const id = await prepareFortuneWindow({ id: 'daily-fortune' })
+  if (!id)
+    throw new Error('Could not prepare the daily fortune window.')
+  const snapshot = await fetchFortuneWidget({ id })
+  if (!snapshot) {
+    await addFortuneWidget({
+      id,
+      componentName: 'daily-fortune',
+      componentProps: {},
+      size: 'm',
+      windowSize: { width: 460, height: 780, minWidth: 340, minHeight: 480 },
+      ttlMs: 0,
+    })
+  }
+  await showFortuneWindow({ id })
+}
 const { signingIn, signIn } = useControlsIslandSignIn()
 
 // Unread Notifications are in the menu. The dot on the more button tells the user to open it.
@@ -112,6 +138,9 @@ async function openAppMenu() {
       break
     case 'center-main-window':
       centerMainWindow().catch(console.error)
+      break
+    case 'open-daily-fortune':
+      openDailyFortune().catch(console.error)
       break
   }
 }

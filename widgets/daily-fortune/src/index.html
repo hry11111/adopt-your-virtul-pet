@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF5F8"><meta name="description" content="每日一签，让猫耳机器人 wb 陪你收下一份小小的好运。">
+  <title>今日小签 · wb 的好运小屋</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="今日小签"><span class="brand-mark" aria-hidden="true">✦</span><span>今日小签<small>wb 的好运小屋</small></span></div>
+      <div class="header-actions"><time id="header-date"></time><button class="history-button" id="open-history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Zm0 12h14M9 8h6M9 11h4"/></svg>我的签历</button></div>
+    </header>
+    <main>
+      <div class="intro"><span class="eyebrow">一日一签，一点小小的期待</span><h1>今天，也有好运<em>在等你。</em><span aria-hidden="true">✧</span></h1><p>把心事放轻一点，让 wb 陪你开启今天。</p></div>
+      <section class="game" aria-label="每日抽签">
+        <div class="companion-scene" id="scene">
+          <div class="orbit" aria-hidden="true"></div><span class="scene-spark spark-a" aria-hidden="true">✦</span><span class="scene-spark spark-b" aria-hidden="true">✧</span><span class="scene-spark spark-c" aria-hidden="true">✧</span>
+          <div class="speech" id="speech" aria-live="polite">今天的好运，<br>我替你保管着。</div>
+          <div class="companion"><img class="wb" src="./assets/wb.png" alt="wb，灰紫色猫耳机器人，黑色屏幕上亮着两只薄荷绿眼睛" width="1208" height="1320" fetchpriority="high"></div>
+          <div class="fortune-pot" aria-hidden="true"><div class="sticks"><i></i><i></i><i></i><i></i><i></i></div><div class="rising-slip">好运</div><div class="pot-body"><span>签</span><small>GOOD LUCK</small></div></div>
+          <div class="scene-shadow" aria-hidden="true"></div>
+          <div class="companion-caption"><span>好运保管员</span><strong>wb</strong><span class="caption-line"></span><span>正在陪伴你</span></div>
+        </div>
+        <div class="reading-area" id="reading-area">
+          <div class="daily-label"><span aria-hidden="true">✦</span><span id="card-date"></span><span>每日一签</span></div>
+          <div id="ready-view" class="ready-view">
+            <div class="ticket-icon" aria-hidden="true"><span>吉</span><i>✧</i></div>
+            <h2>你的小小好运，<br>正在等待查收</h2><p>在心里，给今天许个小愿望。<br>剩下的，就交给签筒吧。</p>
+            <button class="primary-button" id="draw"><span aria-hidden="true">✧</span> 抽取今日好运</button>
+            <span class="daily-note">每天一次，让期待慢慢发生</span>
+          </div>
+          <div id="drawing-view" class="drawing-view" hidden role="status"><span class="drawing-star" aria-hidden="true">✧</span><h2>好运正在赶来…</h2><p>在心里，给今天许个小愿望</p></div>
+          <div id="result-view" class="result-view" hidden aria-live="polite" aria-atomic="true">
+            <div class="result-heading"><span class="result-eyebrow">给今天的你</span><span class="grade" id="result-grade"></span></div>
+            <h2 id="result-title"></h2><p class="fortune-text" id="result-text"></p>
+            <div class="action-note"><span>今日宜</span><p id="result-action"></p></div>
+            <div class="lucky-details"><div><span class="detail-label">幸运色</span><strong><i id="color-dot" aria-hidden="true"></i><span id="result-color"></span></strong></div><div><span class="detail-label">幸运物</span><strong id="result-item"></strong></div></div>
+            <div class="result-seal" aria-hidden="true">好运<br>收好</div>
+            <p class="saved-note" id="saved-note">今日好运已收好，明天再来</p><button class="replay-button" id="replay">回看抽签动画</button>
+          </div>
+          <div class="card-bottom" aria-hidden="true"><span>一份签，一点勇气</span><span>✦</span></div>
+        </div>
+      </section>
+      <div class="below-game"><span aria-hidden="true">♡</span><p>好运不一定是惊天动地，也可能是今天刚好开心。</p></div>
+      <p class="storage-warning" id="storage-warning" hidden role="status"></p>
+    </main>
+    <footer><span>MADE WITH A LITTLE LUCK <b aria-hidden="true">✧</b></span><p>每日小签，仅供娱乐，愿你开心。</p></footer>
+  </div>
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title"><div class="drawer-header"><div><span class="eyebrow">把小小的好运存起来</span><h2 id="history-title">我的签历</h2></div><button id="close-history" class="close-button" aria-label="关闭签历">×</button></div><p class="drawer-description">保留最近 30 次抽签 · 仅保存在当前浏览器</p><div id="history-list"></div><section id="history-detail" hidden aria-label="历史签文详情"></section></dialog>
+  <noscript><p class="noscript">请启用 JavaScript，让 wb 帮你抽取今日好运。</p></noscript>
+</body></html>

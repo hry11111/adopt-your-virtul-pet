@@ -165,6 +165,7 @@ const Registry: Record<string, ReturnType<typeof defineAsyncComponent>> = {
   'map': defineAsyncComponent(async () => (await import('../widgets/map')).Map),
   'weather': defineAsyncComponent(async () => (await import('../widgets/weather')).Weather),
   'artistry': defineAsyncComponent(async () => (await import('../widgets/artistry')).Artistry),
+  'daily-fortune': defineAsyncComponent(() => import('../widgets/daily-fortune/index.vue')),
 }
 
 const GenericWidget = defineComponent({

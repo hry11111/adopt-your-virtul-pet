@@ -165,8 +165,9 @@ export interface ControlsMenuRequest {
  * - `sign-in`: starts a sign-in. The main window owns sign-in, and the token callback returns to it.
  * - `open-hearing`: opens Hearing controls, which the microphone button opens too.
  * - `center-main-window`: moves the main window to the center of its display.
+ * - `open-daily-fortune`: opens the offline daily fortune widget.
  */
-export type ControlsMenuAction = 'sign-in' | 'open-hearing' | 'center-main-window'
+export type ControlsMenuAction = 'sign-in' | 'open-hearing' | 'center-main-window' | 'open-daily-fortune'
 /**
  * Opens the app menu in a window of its own, so the menu can extend past the main window. The main window sends it.
  * Resolves when the menu closes, with the action that the user chose, or `undefined`. Rejects when the menu window

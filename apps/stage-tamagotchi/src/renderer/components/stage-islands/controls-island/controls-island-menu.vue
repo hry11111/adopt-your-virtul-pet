@@ -305,6 +305,9 @@ useBackdropSurface(() => characterSurfaceAnchor.value?.closest<HTMLElement>('[ro
     <MenuSeparator />
 
     <!-- Window -->
+    <MenuItem data-testid="controls-island-daily-fortune" @select="emit('action', 'open-daily-fortune')">
+      {{ t('tamagotchi.stage.controls-island.daily-fortune') }}
+    </MenuItem>
     <MenuSwitchItem v-model="keepOnTop" data-testid="controls-island-keep-on-top">
       {{ t('tamagotchi.stage.controls-island.keep-on-top') }}
     </MenuSwitchItem>
