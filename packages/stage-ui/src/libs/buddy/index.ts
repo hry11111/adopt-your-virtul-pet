@@ -1,2 +1,2 @@
-export * from './types'
 export * from './companion'
+export * from './types'

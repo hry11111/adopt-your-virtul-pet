@@ -20,17 +20,17 @@ export interface BehaviorSliders {
 }
 
 /** 液晶脸实时绘制表情状态 */
-export type LcdExpressionState =
-  | 'idle'
-  | 'curious'
-  | 'happy'
-  | 'listening'
-  | 'thinking'
-  | 'caring'
-  | 'tsundere'
-  | 'shy'
-  | 'sleepy'
-  | 'offline'
+export type LcdExpressionState
+  = | 'idle'
+    | 'curious'
+    | 'happy'
+    | 'listening'
+    | 'thinking'
+    | 'caring'
+    | 'tsundere'
+    | 'shy'
+    | 'sleepy'
+    | 'offline'
 
 /** 结构化人格行为包 */
 export interface PersonalityProfile {

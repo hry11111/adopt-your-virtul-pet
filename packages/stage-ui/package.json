@@ -200,9 +200,9 @@
     "wheel-gestures": "catalog:",
     "xast-util-to-xml": "catalog:",
     "xastscript": "catalog:",
-    "xstate": "catalog:",
     "xsai-chromium-prompt": "catalog:",
     "xsschema": "catalog:",
+    "xstate": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
